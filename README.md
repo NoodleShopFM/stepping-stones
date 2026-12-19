@@ -1,6 +1,6 @@
-# Stepping Stones Simulator
+# Stepping Stones
 
-An unofficial, noncommercial browser simulator of the **Stepping Stones** minigame in *Forge Master*.
+An unofficial, noncommercial browser simulator and skin collection calculator for the **Stepping Stones** minigame in *Forge Master*.
 
 ## Play
 
@@ -16,6 +16,15 @@ An unofficial, noncommercial browser simulator of the **Stepping Stones** miniga
 - **Auto ×20** simulates 20 attempts and quickly reveals their outcomes in a results table, without animating the path.
 - A successful-steps distribution, run statistics, and a histogram of completed attempts.
 - Progress saved locally in the browser, with a confirmation-protected **Reset All** option.
+
+## Skin Calculator
+
+- Select a release group and individual skins, or select complete sets and mark qualifying skins already owned.
+- Choose all targets or at least a specified number of distinct skins/sets.
+- Optional minimum HP and Damage rolls are evaluated against displayed bonuses. A single threshold requires that stat; two thresholds accept either; no thresholds accept any roll.
+- Expected token cost, 50/75/90% budgets, a custom budget probability, and a completion CDF update with the selection. Complete Sets also shows costs for each selected set.
+
+The calculator assumes each attempt awards a set piece with probability 1/256, uniformly distributed over the nine pieces in the active group. Stat type is equally likely, and the raw bonus is uniform on [1, 12] rounded to three significant digits. Expected costs use a subset-state recurrence; the completion CDF uses the equivalent exact discrete-time inclusion–exclusion model (floating-point evaluation, no Monte Carlo approximation). Already-owned pieces are treated as meeting the goal.
 
 ## How It Works
 
@@ -48,3 +57,4 @@ This is an unofficial, noncommercial fan project and is **not affiliated with or
 *Forge Master* and its game artwork belong to their respective rights holders. Game graphics are used in this fan project with permission communicated by a community developer; that permission should not be understood as a formal license from the rights holder.
 
 No license has yet been selected for this project's original code. Any future code license would not extend to third-party game artwork.
+

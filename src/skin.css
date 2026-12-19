@@ -1,0 +1,52 @@
+.tool-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#d3edf5;border-radius:14px;padding:5px}
+.tool-tabs button{border:0;border-radius:10px;padding:12px 6px;background:transparent;color:#426773;font-weight:750}
+.tool-tabs button[aria-selected=true]{background:white;color:#176c92;box-shadow:0 2px 8px #1a53631a}
+.tool-page{display:grid;gap:14px;min-width:0}
+.skin-controls{display:grid;gap:11px}
+.skin-controls select,.skin-controls input,.skin-minimum input,.skin-rolls input,.budget-input{width:100%;min-width:0;padding:10px 8px;border-radius:9px;border:1px solid #bfdce5;background:#f8fcfd;font:inherit;color:#1a3e4b}
+.skin-label{font-size:.8rem;color:#587681;font-weight:650;display:grid;gap:5px}
+.skin-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.skin-switch button,.skin-bulk,.skin-toggle{background:#f3f8fa;border:1px solid #bddbe5;color:#28617b;border-radius:9px;font-weight:700;padding:9px 6px}
+.skin-switch button[aria-pressed=true]{background:#1879ab;color:#fff;border-color:#1879ab}
+.skin-settings{display:flex;align-items:end;gap:9px;margin:12px 0}
+.skin-settings .skin-switch{flex:1}
+.skin-minimum{flex:0 0 110px}
+.skin-grid{display:grid;grid-template-columns:minmax(65px,.85fr) repeat(3,minmax(0,1fr));gap:clamp(4px,1.5vw,10px);align-items:start}
+.skin-col{text-align:center;font-size:.75rem;color:#557582;font-weight:700;align-self:center}
+.skin-bulk{width:100%;font-size:clamp(.68rem,2.3vw,.86rem);overflow-wrap:anywhere;min-height:40px;align-self:center}
+.skin-bulk.selected{background:#e5f5e7;border-color:#65a86d;color:#28763a}
+.skin-bulk.partial{background:#fff6dc;border-color:#d9aa48}
+.skin-cell{min-width:0;display:grid;gap:5px}
+.skin-icon{width:100%;aspect-ratio:1;display:grid;place-items:center;position:relative;background:#f1f5f6;border:2px solid #cbd9df;border-radius:12px;padding:6px;overflow:hidden;color:#4a6977}
+.skin-icon img{width:100%;height:100%;object-fit:contain}
+.skin-icon.selected{border-color:#55a368;background:#e9f8eb;box-shadow:0 0 0 1px #55a368}
+.skin-icon.candidate{border-color:#e3b34a;background:#fff8e4;box-shadow:0 0 0 1px #e3b34a}
+.skin-icon.owned{border-color:#55a368;background:#e9f8eb}
+.skin-icon.owned::after{content:'✓';display:grid;place-items:center;position:absolute;right:4px;top:4px;background:#28814a;color:white;border-radius:50%;width:23px;height:23px;font-weight:800}
+.skin-icon:disabled{opacity:.45}
+.skin-icon:focus-visible,.skin-bulk:focus-visible,.skin-toggle:focus-visible{outline:2px solid #176c92;outline-offset:2px}
+.skin-fallback{font-size:.73rem;text-align:center;font-weight:650}
+.skin-rolls{display:grid;gap:3px}
+.skin-rolls input{padding:6px 4px;font-size:clamp(.68rem,2.3vw,.8rem);text-align:center}
+.skin-rolls input:disabled{opacity:.45}
+.skin-rolls input::placeholder{color:#70848d;opacity:1}
+.skin-note{margin:10px 0 0;font-size:.77rem;color:#607e89;line-height:1.5}
+.skin-tools{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px}
+.skin-toggle{font-size:.78rem}
+.skin-results{display:grid;gap:10px}
+.skin-hero{background:#176c92;border-radius:14px;color:white;text-align:center;padding:18px 8px}
+.skin-hero span{font-size:.83rem;display:block;color:#d4f0fc}
+.skin-hero strong{font-size:clamp(1.8rem,7vw,2.6rem);display:block}
+.skin-results .stat strong{font-size:clamp(.98rem,4vw,1.3rem)}
+.skin-results .stat span{display:block}
+.skin-rewardline{font-size:.79rem;color:#607e89;text-align:center}
+.skin-budget{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.skin-budget-result{background:#f3f8fa;border-radius:10px;padding:8px;text-align:center}
+.skin-budget-result strong{display:block;font-size:1.28rem;color:#176c92}
+.skin-chart{width:100%;height:240px;display:block}
+.skin-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.skin-table th,.skin-table td{padding:9px 5px;text-align:right;border-bottom:1px solid #e6eff2}
+.skin-table th:first-child,.skin-table td:first-child{text-align:left}
+.skin-table th{font-size:.73rem;color:#607e89}
+.skin-error{color:#ad4038;font-size:.85rem;margin:0}
+@media(max-width:390px){.skin-grid{grid-template-columns:minmax(56px,.78fr) repeat(3,minmax(0,1fr))}.skin-icon{padding:3px}.skin-minimum{flex-basis:94px}.skin-chart{height:210px}}
