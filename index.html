@@ -98,10 +98,10 @@ footer .disclaimer{font-size:.72rem;line-height:1.5}
 @media(max-width:410px){.panel{padding:13px}.bank-item{padding:11px}.pack{padding:11px 2px}.world{padding:12px 5px;min-height:190px}.pair{gap:9px}.bank-footer{align-items:flex-start}.bank-footer .small{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.stone{transition:none}}
 </style>
-<link rel="stylesheet" href="src/skin.css">
+<link rel="stylesheet" href="src/skin.css?v=20261219b">
 <script src="src/skin-data.js" defer></script>
 <script src="src/skin-math.js" defer></script>
-<script src="src/skin-app.js" defer></script>
+<script src="src/skin-app.js?v=20261219b" defer></script>
 <script src="src/game-core.js" defer></script>
 <script src="src/luck.js" defer></script>
 <script src="src/app.js?v=20261115e" defer></script>
@@ -185,6 +185,7 @@ footer .disclaimer{font-size:.72rem;line-height:1.5}
         <button type="button" id="find-mode" aria-pressed="true">Find skins</button>
         <button type="button" id="complete-mode" aria-pressed="false">Complete sets</button>
       </div>
+      <p id="skin-mode-note" class="skin-note skin-inline-note"></p>
     </div>
     <div class="skin-settings">
       <div class="skin-switch" role="group" aria-label="Goal">
@@ -193,30 +194,37 @@ footer .disclaimer{font-size:.72rem;line-height:1.5}
       </div>
       <label id="minimum-box" class="skin-label skin-minimum" hidden><span id="minimum-label">Min. skins</span><input id="skin-minimum" type="number" min="1" max="9" value="1" step="1"></label>
     </div>
+    <p id="skin-goal-note" class="skin-note skin-goal-note" aria-live="polite"></p>
     <div id="skin-grid" class="skin-grid"></div>
-    <p id="skin-mode-note" class="skin-note"></p>
     <div class="skin-tools"><button type="button" id="roll-toggle" class="skin-toggle" aria-expanded="false">Show minimum rolls</button><button type="button" id="skin-clear" class="skin-toggle">Clear selection</button></div>
-    <p id="skin-roll-note" class="skin-note" hidden>Enter Damage % or HP % from 1 to 12. If both are filled, either matching roll qualifies. Leave both blank to accept any roll.</p>
+    <p id="skin-roll-note" class="skin-note" hidden></p>
   </section>
   <section class="panel" aria-label="Collection estimates">
     <div class="section-heading"><h2>Token estimates</h2></div>
     <p id="skin-empty" class="skin-note">Select target skins or sets to begin.</p>
     <p id="skin-error" class="skin-error" role="status" hidden></p>
     <div id="skin-results" class="skin-results" hidden>
-      <div class="skin-hero"><span>Expected tokens</span><strong id="skin-mean"></strong></div>
+      <div class="skin-hero"><span>Expected tokens</span><strong id="skin-mean"></strong><span id="skin-mean-note" class="skin-mean-note"></span></div>
       <div class="stats-grid">
         <div class="stat"><strong id="skin-p50"></strong><span>50% chance</span></div>
         <div class="stat"><strong id="skin-p75"></strong><span>75% chance</span></div>
         <div class="stat"><strong id="skin-p90"></strong><span>90% chance</span></div>
       </div>
+      <p class="skin-note skin-inline-note">These are the token budgets for each stated chance of success.</p>
       <div id="skin-rewards" class="skin-rewardline"></div>
       <div class="skin-budget">
         <label class="skin-label">Your token budget<input class="budget-input" id="skin-budget" type="number" min="0" step="1" value="630"></label>
         <div class="skin-budget-result"><strong id="skin-budget-prob"></strong><span class="small">Chance of completion</span></div>
       </div>
+      <p class="skin-note skin-inline-note">Chance of meeting your goal by token count.</p>
       <canvas id="skin-chart" class="skin-chart" role="img" aria-label="Probability of completing the target by token count"></canvas>
       <div id="skin-set-results" hidden><table class="skin-table"><thead><tr><th>Set</th><th>Expected tokens</th><th>90% chance</th></tr></thead><tbody id="skin-set-body"></tbody></table></div>
     </div>
+    <details class="skin-assumptions">
+      <summary>Probability assumptions</summary>
+      <p>Each token has a 1/256 chance of a set skin, equally likely to be any of the nine pieces in the selected group. HP and Damage are equally likely, with a uniform 1–12% roll rounded to three significant digits.</p>
+      <p>Estimates use the exact discrete-token model, assuming independent attempts. Duplicate or nonqualifying drops do not advance the goal.</p>
+    </details>
   </section>
 </div>
 <footer><div class="creator-credit">Made by <a href="https://github.com/NoodleShopFM" target="_blank" rel="noopener noreferrer">NoodleDoodle</a> 🍜</div><div class="disclaimer">Unofficial, noncommercial Forge Master fan simulator · Not affiliated with Lessmore</div></footer>

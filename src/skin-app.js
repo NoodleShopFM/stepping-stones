@@ -28,7 +28,10 @@ function render(){
  $('skin-roll-note').hidden=!showRolls;
  $('roll-toggle').textContent=showRolls?'Hide minimum rolls':'Show minimum rolls';
  $('roll-toggle').setAttribute('aria-expanded',String(showRolls));
- $('skin-mode-note').textContent=mode==='find'?'Select individual skins, or use a row or column button to select several.':'Select the sets you want to complete using the row buttons. Tap a skin to mark it already owned with an acceptable roll.';
+ $('skin-mode-note').textContent=mode==='find'
+   ?'Tap target skins, or use row and column buttons. Duplicate skins do not count.'
+   :'Select target sets using the row buttons. Tap pieces you already own with an acceptable roll to mark them ✓.';
+ $('skin-roll-note').textContent=(mode==='complete'?'For missing pieces, enter':'For selected skins, enter')+' minimum Damage % or HP % (1–12). One field requires that stat; both accept either. Leave both blank for any roll.';
  grid.replaceChildren(make('span'));
  labels.forEach(x=>grid.append(make('span','skin-col',x)));
  group.sets.forEach((set,r)=>{
@@ -71,7 +74,20 @@ function render(){
  }
  schedule();
 }
-function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(calculate);}
+function updateGuidance(){
+ const s=state(), n=maxCount(s), k=s.goal==='all'?n:s.minimum;
+ const noun=mode==='find'?'skin':'set', plural=noun+'s';
+ const verb=mode==='find'?'Obtain':'Complete';
+ const target=n===0
+   ?(s.goal==='all'?'every selected '+noun:'at least the specified number of selected '+plural)
+   :s.goal==='all'
+     ?(n===1?'the selected '+noun:'all '+n+' selected '+plural)
+     :n===1?'the selected '+noun:'at least '+k+' of '+n+' selected '+plural;
+ $('skin-goal-note').textContent=verb+' '+target+'.';
+ $('skin-mean-note').textContent='Average tokens needed to '+verb.toLowerCase()+' '+target+'.';
+ $('skin-empty').textContent=mode==='find'?'Select target skins to begin.':'Select target sets to begin.';
+}
+function schedule(){updateGuidance();cancelAnimationFrame(frame);frame=requestAnimationFrame(calculate);}
 function calculate(){
  const s=state(), a=active(s), owned=mode==='complete'?s.owned&a:0;
  const configured=s.rolls.filter((roll,i)=>(a&(1<<i))&&!(owned&(1<<i))&&(roll.damage!==''||roll.hp!=='')).length;

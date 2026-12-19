@@ -50,3 +50,10 @@
 .skin-table th{font-size:.73rem;color:#607e89}
 .skin-error{color:#ad4038;font-size:.85rem;margin:0}
 @media(max-width:390px){.skin-grid{grid-template-columns:minmax(56px,.78fr) repeat(3,minmax(0,1fr))}.skin-icon{padding:3px}.skin-minimum{flex-basis:94px}.skin-chart{height:210px}}
+
+.skin-inline-note{margin:0}
+.skin-goal-note{margin:-4px 0 12px}
+.skin-hero .skin-mean-note{margin-top:3px;font-size:.75rem;color:#e0f3fa;line-height:1.4}
+.skin-assumptions{margin-top:14px;padding-top:10px;border-top:1px solid #e6eff2;font-size:.77rem;color:#607e89;line-height:1.5}
+.skin-assumptions summary{cursor:pointer;color:#28617b;font-weight:650}
+.skin-assumptions p{margin:8px 0 0}
